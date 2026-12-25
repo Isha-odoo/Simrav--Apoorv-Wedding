@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simran & Apoorv · The Sealed Invitation</title><meta name="claude:search" content="Interactive wedding invitation page. Open it with a playful entrance, then reveal functions, scratch the date, play a short quiz and RSVP."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/600.css"><style>:root{--bg:#2a0710;--ink:#fbeedd;--muted:#cfa9a0;--accent:#e0b15a;--accent2:#fff0c2;--card:#ffffff0d;--line:#e0b15a55;--r:18px;--script:'Great Vibes',cursive;--head:'Cormorant Garamond',serif;--body:'Jost',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px;overflow:auto}
+#gate.gone{opacity:0;visibility:hidden;transition:opacity .9s .9s,visibility 0s 1.8s}
+.skip{position:fixed;top:14px;right:16px;z-index:60;background:none;border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:6px 14px;cursor:pointer;font:inherit;font-size:12px}
+.hint{color:var(--muted);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+main{position:relative;z-index:2}
+section{max-width:980px;margin:0 auto;padding:90px 22px;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{letter-spacing:.38em;text-transform:uppercase;font-size:12px;color:var(--accent)}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(58px,13vw,140px);line-height:1.15;background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding:0 .1em}
+h1 em{display:block;font-size:.4em;font-style:normal}
+@keyframes shine{to{background-position:200% 0}}
+h2{font-family:var(--head);font-size:clamp(30px,5vw,48px);font-weight:500;margin:6px 0 34px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+.count{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.count div{min-width:76px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.count b{display:block;font-family:var(--head);font-size:32px;font-weight:500}.count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin:6px;padding:13px 28px;border-radius:40px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0005}.btn.ghost{background:none;color:var(--ink)}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.story article{padding:30px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.story svg{width:64px;height:64px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.story h3,.ev h3{font-family:var(--head);font-size:24px;font-weight:600}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;perspective:1200px}
+.ev{height:270px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .8s;background:none;border:0;color:inherit;font:inherit}
+.ev.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:var(--card)}
+.face.b{transform:rotateY(180deg);border-color:var(--accent)}
+.q{font-family:var(--script);font-size:70px;color:var(--accent)}
+.meter{margin-top:20px;color:var(--muted);font-size:14px}
+.scratch{position:relative;width:min(340px,100%);height:170px;margin:0 auto;border-radius:var(--r);overflow:hidden;border:1px solid var(--accent);background:var(--card)}
+.scratch div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font-family:var(--head);font-size:30px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.quiz button{display:block;width:min(360px,100%);margin:10px auto;padding:13px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.quiz button.ok{border-color:#3fbf7f;background:#3fbf7f33}.quiz button.no{border-color:#e0605a;background:#e0605a33}
+input,textarea,select{width:100%;margin:7px 0;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+option{color:#222}form{max-width:430px;margin:0 auto}
+footer{padding:60px 20px;text-align:center;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+body{background:radial-gradient(circle at 50% 0,#5a1222,#2a0710 55%) fixed}
+#gate{background:radial-gradient(circle,#5a1222,#1c040a)}
+.env{position:relative;width:min(380px,88vw);aspect-ratio:3/2;perspective:900px}
+.env>*{position:absolute;inset:0}
+.back{background:#8d1f30;border-radius:10px;box-shadow:0 30px 60px #0009}
+.letter{inset:8% 7%;background:#fbf2df;color:#5a1222;border-radius:6px;display:flex;align-items:flex-start;justify-content:center;padding-top:12%;font:38px var(--script);transition:transform 1s .6s;z-index:1}
+.pocket{background:linear-gradient(#a82b3f,#7d1828);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:10px}
+.flap{background:linear-gradient(#c0384d,#8d1f30);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+#seal{inset:auto;left:50%;top:58%;width:96px;height:96px;margin:-48px;border-radius:50%;z-index:4;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;padding:7px;background:conic-gradient(#fff0c2 calc(var(--p,0)*1%),#7a5520 0);transition:transform .4s,opacity .4s;animation:pulse 2s infinite}
+#seal span{display:flex;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d58c,#b8822c);color:#5a1222;align-items:center;justify-content:center;font:30px var(--script)}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #e0b15a22}}
+.opening #seal{transform:scale(1.8) rotate(25deg);opacity:0}.opening .flap{transform:rotateX(180deg);z-index:0}.opening .letter{transform:translateY(-55%)}
+.mandala{position:absolute;width:min(720px,140vw);opacity:.14;animation:spin 90s linear infinite;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
+.face{border-radius:110px 110px 18px 18px}</style></head><body class="locked"><canvas id="fx"></canvas><div id="gate"><svg class="mandala" id="mand" viewBox="-100 -100 200 200" fill="none" stroke="#e0b15a" stroke-width=".5"></svg>
+<p class="hint">An invitation is waiting</p>
+<div class="env"><div class="back"></div><div class="letter">S &amp; A</div><div class="pocket"></div><div class="flap"></div><button id="seal" aria-label="Press and hold to break the seal"><span>S·A</span></button></div>
+<p class="hint">Press &amp; hold the seal</p></div><button class="skip" id="skip">Skip intro</button>
+<main>
+<section class="hero"><p class="eyebrow">Together with their families</p><h1 id="names"></h1><p id="dateline" class="hint"></p><div class="count" id="count"></div><p class="hint" style="margin-top:44px">Scroll to unfold ↓</p></section>
+<section class="rv"><p class="eyebrow">Our story</p><h2>From one classroom to one home</h2><div class="story">
+<article class="rv"><svg viewBox="0 0 64 64"><path d="M4 24 32 12l28 12-28 12z"/><path d="M16 30v14c8 8 24 8 32 0V30M56 26v18"/></svg><h3>Classmates</h3><p>Two college students, one campus, and no idea what was coming.</p></article>
+<article class="rv"><svg viewBox="0 0 64 64"><path d="M12 22h34v16a17 17 0 0 1-34 0zM46 26h4a7 7 0 0 1 0 14h-5M20 6q-5 6 0 10M32 6q-5 6 0 10"/></svg><h3>Friends</h3><p>Canteen chai, shared notes, and conversations that never quite ended.</p></article>
+<article class="rv"><svg viewBox="0 0 64 64"><circle cx="24" cy="39" r="17"/><circle cx="42" cy="39" r="17"/><path d="m36 10 6-6 6 6-6 9z"/></svg><h3>Forever</h3><p>The best friendship becomes the best decision of their lives.</p></article></div></section>
+<section class="rv"><p class="eyebrow">The celebrations</p><h2>Four days, four surprises</h2><div class="events" id="events"></div><p class="meter" id="meter"></p></section>
+<section class="rv"><p class="eyebrow">A little secret</p><h2>Scratch to reveal the day</h2><div class="scratch"><div><span id="bigdate"></span><small style="font-size:15px">Save the date</small></div><canvas id="sc" width="340" height="170"></canvas></div><p style="margin-top:12px"><button class="btn ghost" id="reveal">Reveal without scratching</button></p></section>
+<section class="rv quiz"><p class="eyebrow">Play along</p><h2 id="qq"></h2><div id="qa"></div><p class="meter" id="qs" aria-live="polite"></p></section>
+<section class="rv"><p class="eyebrow">The venue</p><h2 id="venue"></h2><a class="btn ghost" id="map" target="_blank" rel="noopener">Open in Maps</a><a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></section>
+<section class="rv"><p class="eyebrow">RSVP</p><h2>Will you be there?</h2><form id="rsvp"><input id="gn" placeholder="Your name" required aria-label="Your name"><select id="gc" aria-label="Guests"><option>Just me</option><option>2 guests</option><option>3 guests</option><option>Whole family</option></select><textarea id="gm" rows="3" placeholder="A blessing for the couple" aria-label="Blessing"></textarea><button class="btn">Send on WhatsApp</button></form><p id="sent" class="meter"></p></section>
+<footer><p style="font-family:var(--script);font-size:40px;color:var(--accent)">Simran &amp; Apoorv</p><p>With love, from both families</p></footer>
+</main>
+<script>const DIR=1,SHAPE=0.55;
+const $=s=>document.querySelector(s);
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CFG={bride:"Simran",groom:"Apoorv",
+ date:"2027-02-02",            // wedding day
+ venue:"Venue to be announced",
+ whatsapp:"",                  // e.g. "9198XXXXXXXX" to receive RSVPs
+ events:[ // sample functions: change names, dates, times
+  {n:"Mehendi",d:"31 January",t:"Time to be announced",x:"Henna, music and laughter"},
+  {n:"Haldi",d:"1 February",t:"Morning",x:"Wear yellow, come ready to get messy"},
+  {n:"Sangeet",d:"1 February",t:"Evening",x:"Bring your best dance moves"},
+  {n:"Wedding",d:"2 February",t:"Time to be announced",x:"The moment we have all waited for"}]};
+/* ================================== */
+const D=new Date(CFG.date+"T00:00:00+05:30");
+const long=D.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+$("#names").innerHTML=CFG.bride+"<em>&amp;</em>"+CFG.groom;
+$("#dateline").textContent=long;$("#bigdate").textContent=D.toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+$("#venue").textContent=CFG.venue;
+$("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.venue);
+const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,""),base=new Date(CFG.date+"T00:00:00Z");
+$("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(CFG.bride+" & "+CFG.groom+" Wedding")+"&dates="+ymd(base)+"/"+ymd(new Date(+base+864e5))+"&location="+encodeURIComponent(CFG.venue);
+function tick(){let s=Math.floor((D-Date.now())/1000);if(s<=0){$("#count").innerHTML="<div><b>♥</b><span>The celebration is here</span></div>";return}
+ $("#count").innerHTML=[["Days",s/86400],["Hours",s/3600%24],["Mins",s/60%60],["Secs",s%60]].map(([l,v])=>`<div><b>${Math.floor(v)}</b><span>${l}</span></div>`).join("")}
+tick();setInterval(tick,1000);
+let found=0;const meter=()=>$("#meter").textContent=found==CFG.events.length?"All revealed. See you there! 🎉":`Tap the cards · ${found} of ${CFG.events.length} revealed`;
+CFG.events.forEach(e=>{const b=document.createElement("button");b.className="ev";b.innerHTML=`<div class="face"><span class="q">?</span><span class="hint">Tap to reveal</span></div><div class="face b"><h3>${e.n}</h3><p>${e.d}</p><p class="hint">${e.t}</p><p>${e.x}</p></div>`;
+ b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;found++;burst(b);chime(520+found*90);meter();if(found==CFG.events.length)burst($("#meter"),160)}b.classList.toggle("open")};$("#events").appendChild(b)});meter();
+/* effects */
+const fx=$("#fx"),g=fx.getContext("2d");let P=[];const size=()=>{fx.width=innerWidth;fx.height=innerHeight};size();addEventListener("resize",size);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function burst(el,n=60){const r=el.getBoundingClientRect();for(let i=0;i<n;i++)P.push({x:r.x+r.width/2,y:r.y+r.height/2,vx:(Math.random()-.5)*11,vy:-Math.random()*10,l:90,s:3+Math.random()*5,c:[css("--accent"),css("--accent2"),"#fff"][i%3],a:Math.random()*6})}
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const amb=Array.from({length:calm?0:34},()=>({x:Math.random(),y:Math.random(),s:1+Math.random()*3,v:.0003+Math.random()*.0009,a:Math.random()*6}));
+(function loop(){g.clearRect(0,0,fx.width,fx.height);
+ amb.forEach(p=>{p.y+=p.v*DIR;p.a+=.015;if(p.y>1)p.y=0;if(p.y<0)p.y=1;g.globalAlpha=.3+.25*Math.sin(p.a*2);g.fillStyle=css("--accent2");g.beginPath();g.ellipse(p.x*fx.width+Math.sin(p.a)*18,p.y*fx.height,p.s*SHAPE,p.s,p.a,0,7);g.fill()});
+ P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.a+=.2;g.globalAlpha=p.l/90;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});requestAnimationFrame(loop)})();
+let AC;function chime(f=660){try{AC=AC||new AudioContext();[1,1.5].forEach((m,i)=>{const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime+i*.09;o.frequency.value=f*m;v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+1)})}catch(e){}}
+/* scratch */
+const sc=$("#sc"),s=sc.getContext("2d");const gr=s.createLinearGradient(0,0,340,170);gr.addColorStop(0,css("--accent"));gr.addColorStop(.5,css("--accent2"));gr.addColorStop(1,css("--accent"));s.fillStyle=gr;s.fillRect(0,0,340,170);s.fillStyle=css("--bg");s.font="600 18px sans-serif";s.textAlign="center";s.fillText("✦ SCRATCH HERE ✦",170,91);
+let down=0,n=0,done=0;function open(){if(done)return;done=1;sc.style.opacity=0;sc.style.pointerEvents="none";burst(sc,120);chime(780)}
+sc.onpointerdown=e=>{down=1;sc.setPointerCapture(e.pointerId)};sc.onpointerup=()=>down=0;
+sc.onpointermove=e=>{if(!down)return;const r=sc.getBoundingClientRect();s.globalCompositeOperation="destination-out";s.beginPath();s.arc((e.clientX-r.x)*340/r.width,(e.clientY-r.y)*170/r.height,22,0,7);s.fill();if(++n>45)open()};
+$("#reveal").onclick=open;
+/* quiz */
+const Q=[["Where did this story begin?",["At college","At a wedding","On a flight"],0],["What were they before the rings?",["Neighbours","Friends","Rivals"],1],["Which date should you block?",["2 January","12 February","2 February"],2]];let qi=0,sco=0;
+function ask(){if(qi==Q.length){$("#qq").textContent=sco==3?"You know them well!":"Thanks for playing!";$("#qa").innerHTML="";$("#qs").textContent=`Score: ${sco} / ${Q.length}`;return}
+ const[q,o,a]=Q[qi];$("#qq").textContent=q;$("#qa").innerHTML="";o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{[...$("#qa").children].forEach((c,j)=>{c.disabled=true;if(j==a)c.className="ok"});if(i==a){sco++;burst(b,40);chime(700)}else b.className="no";setTimeout(()=>{qi++;ask()},1100)};$("#qa").appendChild(b)})}ask();
+$("#rsvp").onsubmit=e=>{e.preventDefault();const m=`Hi! ${$("#gn").value} here (${$("#gc").value}). We will be there for ${CFG.bride} & ${CFG.groom}'s wedding! ${$("#gm").value}`;const u="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(m);burst(e.submitter||$("#sent"),90);$("#sent").innerHTML=`<a class="btn ghost" target="_blank" rel="noopener" href="${u}">Tap to open WhatsApp</a>`;window.open(u,"_blank")};
+/* gate */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.08});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+let opened=0;function enter(){if(opened)return;opened=1;$("#gate").classList.add("opening");$("#skip").remove();chime(440);setTimeout(()=>{$("#gate").classList.add("gone");document.body.classList.remove("locked");scrollTo(0,0);burst($("#names"),180)},600)}
+$("#skip").onclick=enter;
+let m="";for(let i=0;i<24;i++)m+=`<g transform="rotate(${i*15})"><path d="M0 -30Q14 -55 0 -82Q-14 -55 0 -30"/><circle cy="-91" r="4"/></g>`;$("#mand").innerHTML=m+'<circle r="30"/><circle r="84"/><circle r="97"/>';
+const seal=$("#seal");let p=0,t;function hold(e){e.preventDefault();clearInterval(t);t=setInterval(()=>{p+=3;seal.style.setProperty("--p",p);if(p>=100){clearInterval(t);burst(seal,120);enter()}},30)}
+function let_(){clearInterval(t);if(!opened){p=0;seal.style.setProperty("--p",0)}}
+seal.onpointerdown=hold;seal.onpointerup=seal.onpointerleave=seal.onpointercancel=let_;seal.oncontextmenu=e=>e.preventDefault();seal.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();enter()}};</script></body></html>
